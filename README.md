@@ -36,11 +36,9 @@ The Go API prototype provides event creation, invite-code joining and participan
 
 ## Publish the NYX web studio
 
-The static site is ready for GitHub Pages, but Pages must be enabled once in the repository settings:
+The `Deploy NYX Studio` workflow checks the studio JavaScript and attempts to enable GitHub Pages on its first run. The workflow was updated to request Pages enablement automatically after the previous run failed because no Pages site existed.
 
-1. Open **Settings → Pages**.
-2. Under **Build and deployment**, set the source to **GitHub Actions**.
-3. Re-run the **Deploy NYX Studio** workflow from the Actions tab.
+After the next push to `main` or a manual workflow run, verify that the deployment job completes and that its published URL loads. If GitHub refuses automatic enablement, open **Settings → Pages**, select **GitHub Actions** as the source, then rerun the workflow. A successful CI check alone does not mean the site is deployed.
 
 The deployment workflow checks the studio JavaScript and publishes the contents of `web/`. Until the Pages setting is enabled and a deployment succeeds, do not treat the new entry page as publicly live.
 
