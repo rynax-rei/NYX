@@ -4,6 +4,10 @@
 
 NYX is a collaborative event photo platform. Its first web experience combines a browser-based photo studio with the foundations for private, event-based sharing.
 
+## NYX platform home
+
+The `web/index.html` page is the multi-tool landing dashboard. It routes users into the dedicated Photo Studio, PixelRestore and Text Lens workspaces. The former studio is preserved at `web/studio.html`.
+
 ## Web Studio
 
 The `web/` app brings the former SayCheeze photo booth into NYX and provides:
