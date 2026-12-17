@@ -1,0 +1,1 @@
+const toggle=document.getElementById('themeToggle');const saved=localStorage.getItem('nyx-home-theme')||'dark';if(saved==='light')document.body.classList.add('light');toggle?.addEventListener('click',()=>{document.body.classList.toggle('light');localStorage.setItem('nyx-home-theme',document.body.classList.contains('light')?'light':'dark')});
