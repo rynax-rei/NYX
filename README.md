@@ -64,3 +64,20 @@ See [API workflow](docs/workflow.md), [architecture](docs/architecture.md) and [
 2. Add participant identity and invite/QR join flows.
 3. Add a shared event gallery with real-time updates.
 4. Add durable object storage and production authentication.
+
+
+## NYX Storage — private cloud memories
+
+The Storage workspace is a browser client for a private Supabase Storage bucket. It supports email magic-link sign-in, image/video uploads, a signed-URL memory grid, refresh and delete. Objects are stored under each authenticated user's own ID folder; the bucket is private and Row Level Security policies isolate accounts.
+
+### One-time setup
+
+1. Create or choose a Supabase project for NYX.
+2. In the Supabase SQL Editor, run [supabase/nyx-storage.sql](supabase/nyx-storage.sql).
+3. In **Authentication → URL Configuration**, add the deployed NYX Storage page URL to the allowed redirect URLs.
+4. Copy the project URL and publishable/anon key into `web/storage-config.js`. This key is designed to be public; never put a service-role key in the browser.
+5. Deploy the `web/` directory with GitHub Pages and open `storage.html`.
+
+The starter bucket accepts supported image/video MIME types up to 100 MB per file. This is a starter cap, not unlimited storage. Supabase plan storage, bandwidth and project limits still apply. For larger videos, the next upgrade should be resumable TUS uploads; for a genuinely scalable consumer product, add quotas/billing, deletion/retention controls, backup strategy and storage-cost monitoring before promising unlimited capacity.
+
+**Important:** Storage is not live until a real Supabase project is configured and the SQL setup is run. The public frontend contains placeholders only. No cloud files are uploaded until the user configures the project and signs in.
