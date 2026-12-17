@@ -1,14 +1,90 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NYX — Creative Image Platform</title><meta name="description" content="Capture, create, restore and organise your images in one place."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700;6..96,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="home.css"></head>
-<body><header class="topbar"><a class="wordmark" href="index.html">NYX<span>®</span></a><nav><a href="#workspace">Workspace</a><a href="#vault">My Vault</a><a href="studio.html">Photo Studio ↗</a></nav><button class="theme" id="themeToggle" aria-label="Toggle theme">◐</button></header>
-<main><section class="hero"><div class="eyebrow">THE CREATIVE IMAGE PLATFORM <span>VOL. 01 / 2026</span></div><div class="hero-grid"><div><p class="kicker">YOUR IMAGES. YOUR WORLD.</p><h1>Make room<br>for <em>every</em><br>version.</h1><p class="intro">Capture a moment. Build a visual. Restore an old memory. Keep everything in one place.</p><a class="primary" href="#workspace">Explore NYX <span>↘</span></a></div><div class="hero-art"><div class="art-card art-one"><span>01 / CAPTURE</span><b>THE<br>MOMENT.</b></div><div class="art-card art-two"><span>02 / CREATE</span><b>MAKE IT<br>YOURS.</b></div><div class="art-note">A DIGITAL DARKROOM<br>WITHOUT THE LIMITS.</div></div></div></section>
-<section class="workspace" id="workspace"><div class="section-head"><div><p class="kicker">CHOOSE YOUR WORKSPACE</p><h2>What are we making today?</h2></div><span class="section-count">01 — 06 / TOOLS</span></div><div class="tool-grid">
-<a class="tool-card feature" href="studio.html"><div class="tool-top"><span>01 / CREATE</span><span>↗</span></div><div class="tool-symbol">▣</div><h3>Photo Studio</h3><p>Camera, Polaroids, photo strips, filters, frames, stickers and captions.</p><span class="tool-action">OPEN STUDIO ↗</span></a>
-<a class="tool-card" href="#vault"><div class="tool-top"><span>02 / KEEP</span><span>↗</span></div><div class="tool-symbol">▤</div><h3>My Vault</h3><p>Your private image library, designed for cloud-first storage and access across devices.</p><span class="tool-action">CLOUD VAULT · IN DEVELOPMENT</span></a>
-<a class="tool-card" href="pixelrestore.html"><div class="tool-top"><span>03 / RESTORE</span><span>↗</span></div><div class="tool-symbol">✳</div><h3>PixelRestore</h3><p>Repair damaged images, reduce noise, sharpen details and remove unwanted objects.</p><span class="tool-action">OPEN PIXELRESTORE ↗</span></a>
-<a class="tool-card" href="studio.html#textLensTitle"><div class="tool-top"><span>04 / READ</span><span>↗</span></div><div class="tool-symbol">⌕</div><h3>Text Lens</h3><p>Extract text from images and make useful details searchable.</p><span class="tool-action">OPEN TEXT LENS ↗</span></a>
-<a class="tool-card" href="studio.html"><div class="tool-top"><span>05 / REMIX</span><span>↗</span></div><div class="tool-symbol">✺</div><h3>Creative Effects</h3><p>Turn ordinary photos into cinematic, vintage, dreamy and experimental visuals.</p><span class="tool-action">EXPLORE EFFECTS ↗</span></a>
-<a class="tool-card" href="studio.html"><div class="tool-top"><span>06 / EXPORT</span><span>↗</span></div><div class="tool-symbol">⇧</div><h3>Export & Share</h3><p>Prepare clean exports for your projects and share images you have rights to use.</p><span class="tool-action">OPEN STUDIO ↗</span></a>
-</div></section>
-<section class="vault" id="vault"><div><p class="kicker">YOUR MEMORIES, NOT YOUR DEVICE STORAGE</p><h2>A home for every image.</h2><p>NYX is being built around a private cloud vault: upload once, access from your devices, organise into albums and download only when needed.</p><ul><li>Private account-based library</li><li>Albums, favourites and search</li><li>Optimised previews with original-quality downloads</li><li>Storage usage and backup status</li></ul></div><aside class="vault-panel"><span class="vault-icon">☁</span><p class="vault-label">NYX CLOUD VAULT</p><h3>Cloud storage is<br>the next build.</h3><p>Uploads are not enabled yet. Your files are not being sent to a cloud service from this page.</p><span class="status">BACKEND SETUP REQUIRED</span></aside></section>
-<footer><a class="wordmark" href="#">NYX<span>®</span></a><span>THE IMAGE ISSUE · CAPTURE / CREATE / KEEP</span><span>© 2026 NYX</span></footer></main><script src="home.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYX — Creative Image Platform</title>
+<meta name="description" content="Pixel Restore, Photobooth, Storage and TEA — four spaces inside NYX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700;6..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<header class="topbar">
+<a class="wordmark" href="index.html">NYX<span>®</span></a>
+<nav><a href="#workspace">Workspaces</a><a href="#vault">Storage</a></nav>
+<button class="theme" id="themeToggle" aria-label="Toggle theme">◐</button>
+</header>
+<main>
+<section class="hero">
+<div class="eyebrow">THE CREATIVE IMAGE PLATFORM <span>VOL. 01 / 2026</span></div>
+<div class="hero-grid">
+<div>
+<p class="kicker">FOUR SPACES. ONE UNIVERSE.</p>
+<h1>Make room<br>for <em>every</em><br>version.</h1>
+<p class="intro">Restore it. Capture it. Keep it. Explore it. Everything starts here.</p>
+<a class="primary" href="#workspace">Explore NYX <span>↘</span></a>
+</div>
+<div class="hero-art">
+<div class="art-card art-one"><span>01 / RESTORE</span><b>BRING IT<br>BACK.</b></div>
+<div class="art-card art-two"><span>02 / CAPTURE</span><b>THE<br>MOMENT.</b></div>
+<div class="art-note">FOUR WORKSPACES<br>ENDLESS POSSIBILITIES.</div>
+</div>
+</div>
+</section>
+<section class="workspace" id="workspace">
+<div class="section-head">
+<div><p class="kicker">CHOOSE YOUR WORKSPACE</p><h2>Where to next?</h2></div>
+<span class="section-count">01 — 04 / SPACES</span>
+</div>
+<div class="tool-grid">
+<a class="tool-card feature" href="pixelrestore.html">
+<div class="tool-top"><span>01 / RESTORE</span><span>↗</span></div>
+<div class="tool-symbol">✳</div><h3>Pixel Restore</h3>
+<p>Bring damaged, blurry and low-quality images back to life.</p>
+<span class="tool-action">OPEN PIXEL RESTORE ↗</span>
+</a>
+<a class="tool-card" href="studio.html">
+<div class="tool-top"><span>02 / CAPTURE</span><span>↗</span></div>
+<div class="tool-symbol">▣</div><h3>Photobooth</h3>
+<p>Capture moments, make photo strips and create your own looks.</p>
+<span class="tool-action">OPEN PHOTOBOOTH ↗</span>
+</a>
+<a class="tool-card" href="#vault">
+<div class="tool-top"><span>03 / KEEP</span><span>↗</span></div>
+<div class="tool-symbol">▤</div><h3>Storage</h3>
+<p>Your personal space for keeping and organising your images.</p>
+<span class="tool-action">EXPLORE STORAGE ↗</span>
+</a>
+<a class="tool-card" href="#tea">
+<div class="tool-top"><span>04 / EXPLORE</span><span>↗</span></div>
+<div class="tool-symbol">☼</div><h3>TEA</h3>
+<p>A little space for what's next.</p>
+<span class="tool-action">COMING SOON</span>
+</a>
+</div>
+</section>
+<section class="vault" id="vault">
+<div>
+<p class="kicker">YOUR MEMORIES, IN ONE PLACE</p>
+<h2>Your space to keep.</h2>
+<p>NYX Storage is being built around a private library: upload once, access across devices and organise your images your way.</p>
+<ul><li>Private account-based library</li><li>Albums, favourites and search</li><li>Optimised previews with original-quality downloads</li><li>Storage usage and backup status</li></ul>
+</div>
+<aside class="vault-panel">
+<span class="vault-icon">☁</span><p class="vault-label">NYX STORAGE</p>
+<h3>Your library is<br>on its way.</h3>
+<p>Cloud uploads are not enabled yet. Files are not being sent to a cloud service from this page.</p>
+<span class="status">IN DEVELOPMENT</span>
+</aside>
+</section>
+<section class="vault" id="tea">
+<div><p class="kicker">04 / TEA</p><h2>Something is brewing.</h2><p>TEA is part of NYX. More soon.</p></div>
+<aside class="vault-panel"><span class="vault-icon">☼</span><p class="vault-label">NYX / TEA</p><h3>Stay curious.</h3><p>This space is still in development.</p><span class="status">COMING SOON</span></aside>
+</section>
+<footer><a class="wordmark" href="#">NYX<span>®</span></a><span>RESTORE / CAPTURE / KEEP / EXPLORE</span><span>© 2026 NYX</span></footer>
+</main>
+<script src="home.js"></script>
+</body>
+</html>
