@@ -27,7 +27,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Check application JavaScript
-        run: node --check web/studio.js && node --check web/home.js && node --check web/storage.js
+        run: node --check web/studio.js && node --check web/home.js && node --check web/storage.js && node --check web/pixelrestore.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
