@@ -21,6 +21,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check JavaScript syntax
-        run: node --check web/studio.js
+        run: node --check web/studio.js && node --check web/home.js
       - name: Verify static entry points
         run: test -s web/index.html && test -s web/studio.css && test -s web/studio.js
