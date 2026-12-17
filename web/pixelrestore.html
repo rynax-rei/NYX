@@ -4,37 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="PixelRestore is NYX's image restoration toolkit for denoising, deblocking, inpainting, enhancement and optional ONNX restoration.">
-  <title>PixelRestore · NYX Tools</title>
+  <title>NYX — PixelRestore / Image Lab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{font-family:Inter,system-ui,sans-serif;color:#172b35;background:#f5f7f8;font-synthesis:none}
-    *{box-sizing:border-box}body{margin:0}a{color:inherit}
-    .top{height:68px;background:#fff;border-bottom:1px solid #e5eaed;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1120px)/2))}
-    .brand{font-weight:800;letter-spacing:-.04em;font-size:21px;text-decoration:none}.brand span{color:#65747d;font-weight:500}
-    .back{font-size:13px;text-decoration:none;color:#53636d;font-weight:600}
-    main{max-width:1120px;margin:0 auto;padding:72px 24px 90px}
-    .eyebrow{color:#167a65;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
-    h1{font-size:clamp(38px,7vw,64px);line-height:1.04;letter-spacing:-.065em;max-width:760px;margin:18px 0}
-    .lead{font-size:17px;line-height:1.75;color:#61717b;max-width:720px}
-    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:42px 0}
-    .card{background:#fff;border:1px solid #e3e9ec;border-radius:18px;padding:22px;min-height:160px}
-    .icon{font-size:23px}.card h2{font-size:16px;margin:14px 0 8px}.card p{font-size:13px;line-height:1.65;color:#6b7a83;margin:0}
-    .setup{background:#102b2b;color:#eaf5f1;border-radius:20px;padding:28px;margin-top:28px}
-    .setup h2{font-size:22px;margin:0 0 10px}.setup p{color:#b8cbc5;line-height:1.7;font-size:14px}
-    pre{overflow:auto;background:#071d1d;border:1px solid #284341;border-radius:12px;padding:18px;color:#d5eee6;font-size:13px;line-height:1.7}
-    .note{margin-top:20px;padding:16px 18px;border-left:3px solid #d39a3d;background:#fff8eb;color:#795c2a;font-size:13px;line-height:1.65}
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.btn{display:inline-flex;padding:12px 16px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:700}.primary{background:#167a65;color:white}.secondary{border:1px solid #d4dfe2;background:#fff}
-    footer{padding:26px;text-align:center;color:#85929a;font-size:12px}
-    @media(max-width:760px){main{padding-top:48px}.grid{grid-template-columns:1fr}.top{padding:0 18px}.card{min-height:0}}
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700;6..96,800&display=swap" rel="stylesheet">
+  <style>:root{font-family:'DM Sans',sans-serif;color:#f5f0e8;background:#090909;--acid:#d9ff3f;--line:rgba(245,240,232,.18);--muted:#aaa196}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#252218 0%,#090909 48%);color:#f5f0e8}a{color:inherit}.top{height:76px;background:rgba(9,9,9,.92);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1240px)/2));backdrop-filter:blur(18px)}.brand{font-family:'Bodoni Moda',Georgia,serif;font-weight:800;letter-spacing:-.07em;font-size:32px;text-transform:uppercase;text-decoration:none}.brand span{font:700 10px 'DM Sans',sans-serif;letter-spacing:.2em;color:var(--acid);margin-left:9px}.back{font-size:10px;text-decoration:none;color:#f5f0e8;font-weight:800;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--line);padding:11px 14px}.back:hover{background:var(--acid);color:#090909}main{max-width:1240px;margin:0 auto;padding:clamp(48px,8vw,100px) 24px 90px}.eyebrow{color:var(--acid);font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}h1{font-family:'Bodoni Moda',Georgia,serif;font-size:clamp(52px,10vw,116px);font-weight:600;line-height:.91;letter-spacing:-.075em;max-width:960px;margin:24px 0 26px;text-transform:uppercase}.lead{font-size:16px;line-height:1.8;color:#c1b8ad;max-width:720px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:52px 0;background:var(--line);border:1px solid var(--line)}.card{background:#11100f;border:0;border-radius:0;padding:26px;min-height:170px;transition:background .2s ease}.card:hover{background:#201e18}.icon{font-size:24px;color:var(--acid)}.card h2{font:600 23px 'Bodoni Moda',Georgia,serif;margin:18px 0 8px;letter-spacing:-.035em}.card p{font-size:12px;line-height:1.75;color:#aaa196;margin:0}.setup{background:#151411;color:#f5f0e8;border:1px solid var(--line);border-top:3px solid var(--acid);border-radius:0;padding:clamp(22px,4vw,42px);margin-top:32px}.setup h2{font:600 34px 'Bodoni Moda',Georgia,serif;letter-spacing:-.04em;margin:0 0 10px}.setup p{color:#bdb4a8;line-height:1.75;font-size:13px}pre{overflow:auto;background:#080808;border:1px solid #39362e;border-radius:0;padding:18px;color:#d9ff3f;font-size:12px;line-height:1.8}.note{margin-top:20px;padding:16px 18px;border-left:3px solid var(--acid);background:#211f18;color:#d9d0c4;font-size:12px;line-height:1.7}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{display:inline-flex;padding:13px 17px;border-radius:0;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.primary{background:var(--acid);color:#090909}.secondary{border:1px solid var(--line);background:transparent;color:#f5f0e8}footer{padding:26px;text-align:center;color:#80786e;font-size:10px;letter-spacing:.16em;text-transform:uppercase;border-top:1px solid var(--line)}@media(max-width:760px){main{padding-top:50px}.grid{grid-template-columns:1fr}.top{padding:0 18px}.card{min-height:0}.brand{font-size:27px}}</style>
 </head>
 <body>
-  <header class="top"><a class="brand" href="index.html">NYX <span>/ Tools</span></a><a class="back" href="index.html">← Back to Studio</a></header>
+  <header class="top"><a class="brand" href="index.html">NYX <span>IMAGE LAB</span></a><a class="back" href="index.html">← Back to Studio</a></header>
   <main>
-    <div class="eyebrow">NYX · Image toolkit</div>
-    <h1>Restore the image. Keep the original.</h1>
+    <div class="eyebrow">NYX / The Image Issue / 002</div>
+    <h1>Image restoration.<br>With taste.</h1>
     <p class="lead">PixelRestore is NYX's image-restoration workspace for reducing noise and compression artifacts, repairing selected regions, enhancing detail and processing batches. It is designed for transparent, reversible workflows—not miracle reconstruction.</p>
     <section class="grid" aria-label="PixelRestore capabilities">
       <article class="card"><div class="icon">◌</div><h2>Denoise & deblock</h2><p>Reduce sensor noise and mild block artifacts with adjustable OpenCV filters.</p></article>
