@@ -82,7 +82,7 @@
         index
       })).filter(line => line.text);
 
-      recognizedText = clean(data.text || rawLines.map(line => line.text).join("\n"));
+      recognizedText = String(data.text || rawLines.map(line => line.text).join("\n")).replace(/\r\n?/g, "\n").trim();
       const words = (data.words || []).filter(word => clean(word.text || ""));
       const lines = rawLines.length ? rawLines : fallbackLines(recognizedText);
       const analysis = analyseDocument(recognizedText, lines, words);
