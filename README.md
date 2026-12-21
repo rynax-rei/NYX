@@ -21,6 +21,18 @@ The `web/` app brings the former SayCheeze photo booth into NYX and provides:
 
 **Privacy and current scope:** Studio edits run locally in the browser. Photos are not uploaded to a NYX event gallery yet. The download action exports the finished image to the user's device.
 
+## Text Lens — contextual OCR
+
+Text Lens runs Tesseract.js in the browser, then applies a local document-understanding layer to the recognized text. It can:
+- Classify likely content types such as invoices, receipts, contact cards, schedules, study notes, forms, emails and general documents.
+- Extract emails, links, phone numbers, dates, times, money amounts, percentages and reference identifiers.
+- Infer likely label-to-value relationships (for example, invoice date, recipient and total) from nearby text.
+- Identify probable headings, list items, paragraph blocks and table-like rows.
+- Produce a concise evidence-based summary, key facts, OCR confidence indicator and suggested next steps.
+- Preserve the extracted text for copying and review.
+
+**Privacy and model scope:** OCR and contextual analysis run locally in the browser; images are not sent to an AI API. The current intelligence layer uses deterministic contextual rules and OCR confidence, not a hosted generative-AI model. Extracted values can be wrong when the source image is unclear, so verify important details against the original.
+
 ## PixelRestore image restoration
 
 The `tools/pixelrestore/` module brings the former Visual Artifact Removal project into NYX as **PixelRestore**. It contains:
