@@ -68,7 +68,7 @@
     $('captureStrip')?.addEventListener('click',()=>{if(flashOn)flash()},true);
     renderGallery();
   }
-  function activeCanvas(){return $('polaroidCanvas')}
+  function activeCanvas(){return $('stripMode')?.classList.contains('active') ? $('stripCanvas') : $('polaroidCanvas')}
   function setFilter(i){activeFilter=FILTERS[i];document.querySelectorAll('.plab-filter').forEach((b,n)=>b.classList.toggle('active',n===i));const c=activeCanvas();if(c)c.style.filter=activeFilter[1];const s=$('stripCanvas');if(s)s.style.filter=activeFilter[1]}
   function randomLook(){const i=1+Math.floor(Math.random()*(FILTERS.length-1));setFilter(i);const frames=document.querySelectorAll('.frame-option');if(frames.length)frames[Math.floor(Math.random()*frames.length)].click();toast('A new look, just for this frame.')}
   async function flipCamera(){
