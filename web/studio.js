@@ -21,6 +21,7 @@ let currentEffectCategory = 'cinematic';
 let brightness = 100;
 let contrast = 100;
 let saturation = 100;
+let stripCaptureRunning = false;
 
 // Effects and Frames Data
 const effects = {
@@ -345,6 +346,18 @@ function updateLayoutUI() {
     if (stripContainer) stripContainer.classList.toggle('hidden', currentLayout !== 'strip');
     const singleCanvas = document.getElementById('polaroidCanvas');
     if (singleCanvas) singleCanvas.classList.toggle('hidden', currentLayout === 'strip');
+
+    // Draw and edit on the canvas that is actually visible.
+    canvas = currentLayout === 'strip'
+        ? document.getElementById('stripCanvas')
+        : document.getElementById('polaroidCanvas');
+    if (canvas) {
+        ctx = canvas.getContext('2d');
+        if (!canvas.dataset.stickerClickBound) {
+            canvas.addEventListener('click', handleCanvasClick);
+            canvas.dataset.stickerClickBound = 'true';
+        }
+    }
     isStripMode = currentLayout === 'strip';
 }
 
@@ -471,90 +484,98 @@ function capturePhoto() {
 }
 
 function captureStrip() {
-    if (!stream) {
-        showToast('Please start the camera first', 'error');
+    if (stripCaptureRunning) return;
+    const video = document.getElementById('videoPreview');
+    if (!stream || !video || !video.srcObject) {
+        showToast('Start the camera before capturing a strip.', 'error');
         return;
     }
-    
+    if (video.readyState < 2 || !video.videoWidth || !video.videoHeight) {
+        showToast('Camera is still warming up. Try again in a moment.', 'warning');
+        return;
+    }
+
     currentLayout = 'strip';
+    stripImages = [null, null, null];
+    activeStripSlot = 0;
     updateLayoutUI();
     drawCanvas();
-    
-    // Auto-capture for all 3 slots with countdown
     captureStripSequence();
 }
 
 function captureStripSequence() {
+    const button = document.getElementById('captureStrip');
+    const video = document.getElementById('videoPreview');
+    const overlay = document.getElementById('countdownTimer');
+    const number = overlay?.querySelector('.countdown-number');
+    stripCaptureRunning = true;
+    if (button) { button.disabled = true; button.textContent = 'Capturing 1 / 3'; }
+
     let slotIndex = 0;
-    
-    function captureNextSlot() {
+    const captureOne = () => {
         if (slotIndex >= 3) {
-            showToast('Strip capture complete!', 'success');
+            if (overlay) overlay.classList.remove('active');
+            if (stream) stream.getTracks().forEach(track => track.stop());
+            stream = null;
+            if (video) { video.pause(); video.srcObject = null; video.classList.remove('active'); }
+            document.getElementById('capturePhoto').disabled = true;
+            if (button) { button.disabled = true; button.innerHTML = '<i class="fas fa-film"></i> Capture strip'; }
+            stripCaptureRunning = false;
+            showToast('Your 3-photo strip is ready. Download it below.', 'success');
+            drawCanvas();
             return;
         }
-        
-        selectStripSlot(slotIndex);
-        
-        // Countdown
-        let countdown = 3;
-        const countdownTimer = document.getElementById('countdownTimer');
-        const countdownNumber = countdownTimer.querySelector('.countdown-number');
-        
-        countdownTimer.classList.add('active');
-        
-        const countdownInterval = setInterval(() => {
-            countdownNumber.textContent = countdown;
-            countdown--;
-            
-            if (countdown < 0) {
-                clearInterval(countdownInterval);
-                countdownTimer.classList.remove('active');
-                
-                // Capture photo for current slot
-                const video = document.getElementById('videoPreview');
-                if (video.srcObject) {
-                    const tempCanvas = document.createElement('canvas');
-                    const tempCtx = tempCanvas.getContext('2d');
-                    tempCanvas.width = video.videoWidth;
-                    tempCanvas.height = video.videoHeight;
-                    
-                    tempCtx.scale(-1, 1);
-                    tempCtx.drawImage(video, -tempCanvas.width, 0);
-                    
-                    const img = new Image();
-                    img.onload = () => {
-                        stripImages[slotIndex] = img;
-                        drawCanvas();
-                        slotIndex++;
-                        
-                        if (slotIndex < 3) {
-                            setTimeout(() => captureNextSlot(), 1000);
-                        } else {
-                            // Stop camera after all captures
-                            if (stream) {
-                                stream.getTracks().forEach(track => track.stop());
-                                stream = null;
-                            }
-                            
-                            const video = document.getElementById('videoPreview');
-                            video.classList.remove('active');
-                            
-                            // Disable capture buttons
-                            document.getElementById('capturePhoto').disabled = true;
-                            document.getElementById('capturePhoto').classList.add('opacity-50');
-                            document.getElementById('captureStrip').disabled = true;
-                            document.getElementById('captureStrip').classList.add('opacity-50');
-                            
-                            showToast('Strip capture complete!', 'success');
-                        }
-                    };
-                    img.src = tempCanvas.toDataURL();
-                }
+
+        activeStripSlot = slotIndex;
+        document.querySelectorAll('.strip-slot').forEach((slot, i) => {
+            slot.classList.toggle('active', i === slotIndex);
+        });
+        if (button) button.textContent = 'Capturing ' + (slotIndex + 1) + ' / 3';
+
+        let remaining = 3;
+        if (overlay) overlay.classList.add('active');
+        if (number) number.textContent = remaining;
+        const countdown = () => {
+            if (remaining > 1) {
+                remaining -= 1;
+                if (number) number.textContent = remaining;
+                window.setTimeout(countdown, 1000);
+                return;
             }
-        }, 1000);
-    }
-    
-    captureNextSlot();
+            if (overlay) overlay.classList.remove('active');
+            if (!video || !video.srcObject || video.readyState < 2) {
+                stripCaptureRunning = false;
+                if (button) { button.disabled = false; button.textContent = 'Retry strip capture'; }
+                showToast('Camera feed was interrupted. Start the camera and try again.', 'error');
+                return;
+            }
+
+            const shot = document.createElement('canvas');
+            shot.width = video.videoWidth;
+            shot.height = video.videoHeight;
+            const shotCtx = shot.getContext('2d');
+            shotCtx.translate(shot.width, 0);
+            shotCtx.scale(-1, 1);
+            shotCtx.drawImage(video, 0, 0, shot.width, shot.height);
+
+            const image = new Image();
+            image.onload = () => {
+                stripImages[slotIndex] = image;
+                slotIndex += 1;
+                drawCanvas();
+                if (slotIndex < 3) window.setTimeout(captureOne, 700);
+                else captureOne();
+            };
+            image.onerror = () => {
+                stripCaptureRunning = false;
+                if (button) { button.disabled = false; button.textContent = 'Retry strip capture'; }
+                showToast('Could not process this frame. Please try again.', 'error');
+            };
+            image.src = shot.toDataURL('image/jpeg', 0.94);
+        };
+        countdown();
+    };
+    captureOne();
 }
 
 function renderEffects() {
@@ -808,45 +829,37 @@ function drawSingleLayout() {
 }
 
 function drawStripLayout() {
-    const margin = 20;
-    const stripWidth = (canvas.width - margin * 2 - 20) / 3; // 20px gap between strips
-    const stripHeight = stripWidth * 1.2;
-    const startY = 40;
-    
-    // Draw 3 strips
+    // Classic vertical photobooth strip: three equal frames stacked top-to-bottom.
+    const marginX = 28;
+    const marginY = 24;
+    const gap = 8;
+    const frameWidth = canvas.width - marginX * 2;
+    const captionSpace = currentCaption ? 46 : 18;
+    const frameHeight = (canvas.height - marginY * 2 - gap * 2 - captionSpace) / 3;
+
     for (let i = 0; i < 3; i++) {
-        const x = margin + i * (stripWidth + 10);
-        const y = startY;
-        
-        // Draw frame for each strip
-        drawFrame(x, y, stripWidth, stripHeight);
-        
-        // Draw image if available
+        const x = marginX;
+        const y = marginY + i * (frameHeight + gap);
+        drawFrame(x, y, frameWidth, frameHeight);
+
         if (stripImages[i]) {
-            const imageArea = {
-                x: x + 10,
-                y: y + 10,
-                width: stripWidth - 20,
-                height: stripHeight - 20
-            };
-            
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(x + 7, y + 7, frameWidth - 14, frameHeight - 14);
+            ctx.clip();
             const processedImage = applyEffects(stripImages[i]);
-            drawImageToFit(processedImage, imageArea.x, imageArea.y, imageArea.width, imageArea.height);
-        }
-        
-        // Draw slot number if no image
-        if (!stripImages[i]) {
-            ctx.fillStyle = '#cccccc';
-            ctx.font = '24px Inter';
+            drawImageToFit(processedImage, x + 7, y + 7, frameWidth - 14, frameHeight - 14);
+            ctx.restore();
+        } else {
+            ctx.fillStyle = '#777777';
+            ctx.font = '600 18px Inter';
             ctx.textAlign = 'center';
-            ctx.fillText(i + 1, x + stripWidth / 2, y + stripHeight / 2);
+            ctx.textBaseline = 'middle';
+            ctx.fillText('FRAME ' + (i + 1), canvas.width / 2, y + frameHeight / 2);
         }
     }
-    
-    // Draw caption below strips
-    if (currentCaption) {
-        drawCaptionForStrip(startY + stripHeight + 20);
-    }
+
+    if (currentCaption) drawCaptionForStrip(canvas.height - 32);
 }
 
 function drawFrame(x, y, width, height) {
@@ -993,16 +1006,13 @@ function drawVampireFangsSingle() {
 }
 
 function drawVampireFangsOnStrip(stripIndex) {
-    const margin = 20;
-    const stripWidth = (canvas.width - margin * 2 - 20) / 3;
-    const stripHeight = stripWidth * 1.2;
-    const x = margin + stripIndex * (stripWidth + 10);
-    const y = 40;
-    
-    const centerX = x + stripWidth / 2;
-    const centerY = y + stripHeight * 0.6;
-    
-    drawFangs(centerX, centerY, 0.7); // Smaller fangs for strips
+    const marginX = 28;
+    const gap = 8;
+    const frameWidth = canvas.width - marginX * 2;
+    const frameHeight = (canvas.height - 48 - gap * 2 - (currentCaption ? 46 : 18)) / 3;
+    const centerX = canvas.width / 2;
+    const centerY = 24 + stripIndex * (frameHeight + gap) + frameHeight * 0.6;
+    drawFangs(centerX, centerY, 0.7);
 }
 
 function drawFangs(centerX, centerY, scale = 1) {
