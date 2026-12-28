@@ -6,7 +6,7 @@ NYX is a collaborative event photo platform. Its first web experience combines a
 
 ## NYX platform home
 
-The `web/index.html` page is the multi-tool landing dashboard. It routes users into the dedicated Photo Studio, PixelRestore and Text Lens workspaces. The former studio is preserved at `web/studio.html`.
+The `web/index.html` page is the multi-tool landing dashboard. It routes users into Pixel Restore, Photobooth, Storage and TEA, a local visual-direction moodboard workspace. The former studio is preserved at `web/studio.html`.
 
 ## Web Studio
 
@@ -20,6 +20,10 @@ The `web/` app brings the former SayCheeze photo booth into NYX and provides:
 - PNG/JPG export and responsive dark studio workspace
 
 **Privacy and current scope:** Studio edits run locally in the browser. Photos are not uploaded to a NYX event gallery yet. The download action exports the finished image to the user's device.
+
+## TEA — visual direction studio
+
+TEA is a browser-local moodboard workspace for collecting image references and field notes. It extracts a five-colour palette from the first image, generates creative briefs, saves board items in IndexedDB and exports the board as a PNG. Images remain in the current browser profile; they are not uploaded to NYX.
 
 ## Text Lens — contextual OCR
 
