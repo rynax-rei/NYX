@@ -222,6 +222,7 @@ function setupEventListeners() {
     
     // Canvas click for sticker placement
     canvas.addEventListener('click', handleCanvasClick);
+    canvas.dataset.stickerClickBound = 'true';
     
     // Strip slot selection
     document.addEventListener('click', (e) => {
