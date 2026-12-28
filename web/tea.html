@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="TEA by NYX — collect visual references, notes and colour palettes into a creative direction board.">
+<title>NYX — TEA Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tea.css">
+</head>
+<body>
+<header><a class="logo" href="index.html">NYX<span>®</span></a><span class="crumb">04 / TEA STUDIO</span><a class="back" href="index.html">← ALL WORKSPACES</a></header>
+<main>
+<section class="intro"><p class="eyebrow">THE EDITORIAL ARCHIVE</p><h1>Collect a<br><em>feeling.</em></h1><p>Build a visual direction board from your own images, notes and colour references. Keep it local. Export it when it feels right.</p></section>
+<section class="toolbar">
+<div class="board-title"><label for="boardName">BOARD TITLE</label><input id="boardName" maxlength="60" value="Untitled direction" spellcheck="false"></div>
+<div class="actions"><label class="action upload-action">＋ ADD IMAGES<input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden></label><button id="addNote" class="outline">＋ ADD NOTE</button><button id="newBrief" class="outline">✳ RANDOM BRIEF</button><button id="exportBoard" class="primary">EXPORT BOARD ↓</button></div>
+</section>
+<section class="brief panel"><div><p class="eyebrow">CREATIVE SPARK</p><p id="briefText">Start with a reference, a colour or a feeling. Let the direction build from there.</p></div><button id="shuffleBrief" aria-label="Generate another creative brief">↻</button></section>
+<div class="workspace">
+<section class="board-wrap"><div class="board-head"><span class="eyebrow">YOUR CANVAS</span><span id="itemCount">0 ITEMS</span></div>
+<div id="board" class="board"><div id="emptyState" class="empty"><span>✳</span><h2>Your direction starts here.</h2><p>Add images and notes to create your first board.</p><label class="action upload-action">ADD YOUR FIRST IMAGES<input type="file" accept="image/png,image/jpeg,image/webp" multiple hidden></label></div></div>
+</section>
+<aside class="side">
+<section class="panel palette-panel"><p class="eyebrow">COLOUR STORY</p><h2>Palette</h2><p class="muted">Colours are sampled from your first image reference.</p><div id="palette" class="palette"><span class="palette-empty">No colours yet</span></div><button id="copyPalette" class="text-action" disabled>COPY HEX CODES ↗</button></section>
+<section class="panel guide"><p class="eyebrow">A GOOD BOARD HAS</p><ul><li>One clear mood</li><li>References with contrast</li><li>A small, intentional palette</li><li>Notes that explain the why</li></ul></section>
+<p class="privacy">LOCAL WORKSPACE · Your board is saved in this browser using IndexedDB. It is not uploaded to NYX.</p>
+</aside></div>
+</main>
+<footer><a class="logo" href="index.html">NYX<span>®</span></a><span>MAKE THE FEELING VISIBLE.</span></footer>
+<script src="tea.js"></script>
+</body></html>
