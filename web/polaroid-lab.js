@@ -64,7 +64,7 @@
     $('plabZoom').addEventListener('input',e=>{const c=activeCanvas();if(c)c.style.transform='scale('+e.target.value+')'});
     $('plabSave').addEventListener('click',saveShot);
     $('plabClearGallery').addEventListener('click',()=>{if(confirm('Clear every saved NYX photo on this device?')){writeGallery([]);renderGallery()}});
-    $('capturePhoto')?.addEventListener('click',e=>{if(timerSeconds>0){e.stopImmediatePropagation();runTimedCapture()},true);
+    $('capturePhoto')?.addEventListener('click',e=>{if(timerSeconds>0){e.stopImmediatePropagation();runTimedCapture()}},true);
     $('captureStrip')?.addEventListener('click',()=>{if(flashOn)flash()},true);
     renderGallery();
   }
