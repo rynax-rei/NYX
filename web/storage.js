@@ -3,7 +3,7 @@
   const $ = (id) => document.getElementById(id);
   const authPanel = $("authPanel"), vault = $("vault"), authMessage = $("authMessage");
   const uploadMessage = $("uploadMessage"), grid = $("grid"), empty = $("empty");
-  let client, currentUser;
+  let client, currentUser, allMemories = [];
   const configured = config.supabaseUrl && config.supabaseAnonKey &&
     !config.supabaseUrl.includes("YOUR_") && !config.supabaseAnonKey.includes("YOUR_");
 
@@ -33,6 +33,52 @@
     $("accountEmail").textContent = user.email || "";
     loadMemories();
   }
+  function renderMemories() {
+    const query = $("memorySearch").value.trim().toLocaleLowerCase();
+    const type = $("memoryType").value;
+    const sort = $("memorySort").value;
+    const visible = allMemories.filter(item => {
+      const isVideo = (item.mime || "").startsWith("video/");
+      return (!query || item.name.toLocaleLowerCase().includes(query)) &&
+        (type === "all" || (type === "video" ? isVideo : !isVideo));
+    });
+    visible.sort((a, b) => {
+      if (sort === "name") return a.name.localeCompare(b.name);
+      const delta = new Date(a.createdAt || 0) - new Date(b.createdAt || 0);
+      return sort === "oldest" ? delta : -delta;
+    });
+    grid.replaceChildren();
+    $("assetCount").textContent = " · " + visible.length + (visible.length !== allMemories.length ? " / " + allMemories.length : "");
+    empty.hidden = visible.length > 0;
+    if (!visible.length) {
+      const title = empty.querySelector("h3");
+      const description = empty.querySelector("p");
+      title.textContent = allMemories.length ? "No matching memories." : "Your story starts here.";
+      description.textContent = allMemories.length ? "Try a different search or file filter." : "Upload your first photo or video to start your private library.";
+    }
+    for (const item of visible) {
+      const card = document.createElement("article");
+      card.className = "memory";
+      const media = document.createElement(item.isVideo ? "video" : "img");
+      media.src = item.url;
+      if (item.isVideo) { media.controls = true; media.preload = "metadata"; }
+      else { media.alt = item.name; media.loading = "lazy"; }
+      const meta = document.createElement("div"); meta.className = "memory-meta";
+      const name = document.createElement("p"); name.textContent = item.name;
+      const size = document.createElement("p"); size.textContent = formatBytes(item.size);
+      const actions = document.createElement("div"); actions.className = "memory-actions";
+      const open = document.createElement("a"); open.href = item.url; open.target = "_blank"; open.rel = "noopener"; open.textContent = "OPEN";
+      const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "DELETE";
+      remove.addEventListener("click", async () => {
+        if (!confirm("Delete this memory from NYX Storage? This cannot be undone.")) return;
+        remove.disabled = true;
+        const { error } = await client.storage.from(config.bucket).remove([item.path]);
+        if (error) { message(uploadMessage, error.message, true); remove.disabled = false; }
+        else { message(uploadMessage, "Memory deleted."); loadMemories(); }
+      });
+      actions.append(open, remove); meta.append(name, size, actions); card.append(media, meta); grid.append(card);
+    }
+  }
   async function loadMemories() {
     if (!currentUser) return;
     grid.replaceChildren();
@@ -47,36 +93,17 @@
       return;
     }
     const files = (data || []).filter(item => item.name && item.id);
-    $("assetCount").textContent = " · " + files.length;
-    empty.hidden = files.length > 0;
-    for (const file of files) {
-      const path = currentUser.id + "/" + file.name;
+    const userId = currentUser.id;
+    const signedFiles = await Promise.all(files.map(async file => {
+      const path = userId + "/" + file.name;
       const { data: signed, error: signError } = await client.storage.from(config.bucket).createSignedUrl(path, 60 * 30);
-      if (signError) continue;
+      if (signError) return null;
       const mime = file.metadata?.mimetype || "";
-      const isVideo = mime.startsWith("video/");
-      const card = document.createElement("article");
-      card.className = "memory";
-      const media = document.createElement(isVideo ? "video" : "img");
-      media.src = signed.signedUrl;
-      if (isVideo) { media.controls = true; media.preload = "metadata"; }
-      else { media.alt = file.name; media.loading = "lazy"; }
-      const meta = document.createElement("div"); meta.className = "memory-meta";
-      const name = document.createElement("p"); name.textContent = file.name;
-      const size = document.createElement("p"); size.textContent = formatBytes(file.metadata?.size);
-      const actions = document.createElement("div"); actions.className = "memory-actions";
-      const open = document.createElement("a"); open.href = signed.signedUrl; open.target = "_blank"; open.rel = "noopener"; open.textContent = "OPEN";
-      const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "DELETE";
-      remove.addEventListener("click", async () => {
-        if (!confirm("Delete this memory from NYX Storage? This cannot be undone.")) return;
-        remove.disabled = true;
-        const { error: deleteError } = await client.storage.from(config.bucket).remove([path]);
-        if (deleteError) { message(uploadMessage, deleteError.message, true); remove.disabled = false; }
-        else { message(uploadMessage, "Memory deleted."); loadMemories(); }
-      });
-      actions.append(open, remove); meta.append(name, size, actions); card.append(media, meta); grid.append(card);
-    }
-    message(uploadMessage, files.length ? "Your library is up to date." : "Your private library is ready.");
+      return { name: file.name, path, url: signed.signedUrl, mime, isVideo: mime.startsWith("video/"), size: file.metadata?.size, createdAt: file.created_at };
+    }));
+    allMemories = signedFiles.filter(Boolean);
+    renderMemories();
+    message(uploadMessage, allMemories.length ? "Your library is up to date." : "Your private library is ready.");
   }
   async function boot() {
     if (!configured || !window.supabase?.createClient) {
@@ -111,6 +138,9 @@
     if (error) message(uploadMessage, error.message, true);
   });
   $("refresh").addEventListener("click", loadMemories);
+  $("memorySearch").addEventListener("input", renderMemories);
+  $("memoryType").addEventListener("change", renderMemories);
+  $("memorySort").addEventListener("change", renderMemories);
   $("fileInput").addEventListener("change", async e => {
     const files = Array.from(e.target.files || []);
     e.target.value = "";
