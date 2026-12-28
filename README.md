@@ -11,13 +11,13 @@ The `web/index.html` page is the multi-tool landing dashboard. It routes users i
 ## Web Studio
 
 The `web/` app brings the former SayCheeze photo booth into NYX and provides:
-- Camera capture and local image upload
+- Camera capture, local image upload and front/rear camera switching
+- Capture timer (3, 5 or 10 seconds) and flash overlay
 - Single-photo and three-frame photo-strip layouts
-- Cinematic, creative and vintage effects
-- Polaroid-style frames, captions and typography
-- Sticker placement, undo and clear controls
-- Downloadable PNG exports
-- Responsive dark studio workspace
+- 12 editorial and creative filters, plus Surprise Me
+- Polaroid-style frames, captions, stickers and adjustments
+- Local favorites gallery with download and delete controls
+- PNG/JPG export and responsive dark studio workspace
 
 **Privacy and current scope:** Studio edits run locally in the browser. Photos are not uploaded to a NYX event gallery yet. The download action exports the finished image to the user's device.
 
@@ -35,7 +35,7 @@ Text Lens runs Tesseract.js in the browser, then applies a local document-unders
 
 ## PixelRestore image restoration
 
-The `tools/pixelrestore/` module brings the former Visual Artifact Removal project into NYX as **PixelRestore**. It contains:
+The browser-based Pixel Restore workspace provides local enhancement, authorised mark repair, a draggable before/after comparison and PNG/JPG export. The separate `tools/pixelrestore/` module brings the former Visual Artifact Removal project into NYX as **PixelRestore**. It contains:
 - OpenCV denoising, deblocking, sharpening and mask-based inpainting
 - Optional user-supplied ONNX super-resolution and inpainting models
 - Streamlit before/after workspace and PNG/ZIP export
@@ -80,7 +80,7 @@ See [API workflow](docs/workflow.md), [architecture](docs/architecture.md) and [
 
 ## NYX Storage — private cloud memories
 
-The Storage workspace is a browser client for a private Supabase Storage bucket. It supports email magic-link sign-in, image/video uploads, a signed-URL memory grid, refresh and delete. Objects are stored under each authenticated user's own ID folder; the bucket is private and Row Level Security policies isolate accounts.
+The Storage workspace is a browser client for a private Supabase Storage bucket. It supports email magic-link sign-in, image/video uploads, a signed-URL memory grid, search by filename, photo/video filters, newest/oldest/name sorting, refresh and delete. Objects are stored under each authenticated user's own ID folder; the bucket is private and Row Level Security policies isolate accounts.
 
 ### One-time setup
 
