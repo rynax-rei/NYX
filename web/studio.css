@@ -1180,3 +1180,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .tl-fact strong{display:block;color:var(--text-primary);font-size:12px;overflow-wrap:anywhere}
 .tl-relations{display:flex;gap:7px;flex-wrap:wrap}
 @media(max-width:420px){.tl-fact-grid{grid-template-columns:1fr}}
+
+/* Vertical three-frame photobooth output */
+#stripCanvas{display:block;width:min(100%,400px);max-width:400px;height:auto;margin:0 auto 1rem;background:#fff}
+.strip-previews{display:none!important}
