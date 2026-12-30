@@ -544,10 +544,15 @@ function captureStripSequence() {
                 return;
             }
             if (overlay) overlay.classList.remove('active');
-            if (!video || !video.srcObject || video.readyState < 2) {
+            if (!video || !video.srcObject || video.readyState < 2 || !video.videoWidth || !video.videoHeight) {
+                if (overlay) overlay.classList.remove('active');
+                stripImages = [null, null, null];
+                activeStripSlot = 0;
                 stripCaptureRunning = false;
+                document.getElementById('capturePhoto').disabled = false;
                 if (button) { button.disabled = false; button.textContent = 'Retry strip capture'; }
-                showToast('Camera feed was interrupted. Start the camera and try again.', 'error');
+                drawCanvas();
+                showToast('Camera feed was interrupted. Your strip was reset; restart the camera and retry.', 'error');
                 return;
             }
 
@@ -568,9 +573,14 @@ function captureStripSequence() {
                 else captureOne();
             };
             image.onerror = () => {
+                if (overlay) overlay.classList.remove('active');
+                stripImages = [null, null, null];
+                activeStripSlot = 0;
                 stripCaptureRunning = false;
+                document.getElementById('capturePhoto').disabled = false;
                 if (button) { button.disabled = false; button.textContent = 'Retry strip capture'; }
-                showToast('Could not process this frame. Please try again.', 'error');
+                drawCanvas();
+                showToast('A frame could not be processed. The partial strip was cleared; please retry.', 'error');
             };
             image.src = shot.toDataURL('image/jpeg', 0.94);
         };
