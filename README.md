@@ -12,6 +12,7 @@ The `web/index.html` page is the multi-tool landing dashboard. It routes users i
 
 The `web/` app brings the former SayCheeze photo booth into NYX and provides:
 - Camera capture, local image upload and front/rear camera switching
+- Built-in Text Lens OCR for reading images, classifying document content, extracting useful fields and copying recognized text
 - Capture timer (3, 5 or 10 seconds) and flash overlay
 - Single-photo and three-frame photo-strip layouts
 - 12 editorial and creative filters, plus Surprise Me
