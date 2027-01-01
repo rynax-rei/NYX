@@ -549,7 +549,10 @@ function captureStripSequence() {
                 stripImages = [null, null, null];
                 activeStripSlot = 0;
                 stripCaptureRunning = false;
-                document.getElementById('capturePhoto').disabled = false;
+                if (stream) stream.getTracks().forEach(track => track.stop());
+                stream = null;
+                if (video) { video.pause(); video.srcObject = null; video.classList.remove('active'); }
+                document.getElementById('capturePhoto').disabled = true;
                 if (button) { button.disabled = false; button.textContent = 'Retry strip capture'; }
                 drawCanvas();
                 showToast('Camera feed was interrupted. Your strip was reset; restart the camera and retry.', 'error');
@@ -577,7 +580,10 @@ function captureStripSequence() {
                 stripImages = [null, null, null];
                 activeStripSlot = 0;
                 stripCaptureRunning = false;
-                document.getElementById('capturePhoto').disabled = false;
+                if (stream) stream.getTracks().forEach(track => track.stop());
+                stream = null;
+                if (video) { video.pause(); video.srcObject = null; video.classList.remove('active'); }
+                document.getElementById('capturePhoto').disabled = true;
                 if (button) { button.disabled = false; button.textContent = 'Retry strip capture'; }
                 drawCanvas();
                 showToast('A frame could not be processed. The partial strip was cleared; please retry.', 'error');
