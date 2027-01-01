@@ -73,10 +73,24 @@
   function randomLook(){const i=1+Math.floor(Math.random()*(FILTERS.length-1));setFilter(i);const frames=document.querySelectorAll('.frame-option');if(frames.length)frames[Math.floor(Math.random()*frames.length)].click();toast('A new look, just for this frame.')}
   async function flipCamera(){
     if(!navigator.mediaDevices?.getUserMedia){toast('Camera is not supported in this browser.');return}
-    const old=window.stream;if(old)old.getTracks().forEach(t=>t.stop());
+    const previousFacing=facing;
+    const old=typeof stream!=='undefined'?stream:null;
     facing=facing==='user'?'environment':'user';
-    try{const next=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},facingMode:{ideal:facing}},audio:false});stream=next;const v=$('videoPreview');v.srcObject=next;v.classList.add('active');await v.play();$('capturePhoto').disabled=false;$('captureStrip').disabled=false;toast(facing==='user'?'Front camera ready':'Rear camera ready')}
-    catch(e){toast('Could not switch camera. Check browser permissions.')}
+    try{
+      const next=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},facingMode:{ideal:facing}},audio:false});
+      const v=$('videoPreview');
+      v.srcObject=next;
+      await v.play();
+      stream=next;
+      if(old)old.getTracks().forEach(t=>t.stop());
+      v.classList.add('active');
+      $('capturePhoto').disabled=false;
+      $('captureStrip').disabled=false;
+      toast(facing==='user'?'Front camera ready':'Rear camera ready');
+    }catch(e){
+      facing=previousFacing;
+      toast('Could not switch camera. Your current camera is still available.');
+    }
   }
   function flash(){const c=document.querySelector('.canvas-container');if(!c)return;c.classList.remove('plab-flash');void c.offsetWidth;c.classList.add('plab-flash')}
   function runTimedCapture(){
