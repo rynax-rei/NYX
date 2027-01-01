@@ -4,7 +4,7 @@ This page distinguishes working browser features from planned event-platform cap
 
 ## Available in the web workspaces
 
-- **Photobooth:** camera capture and upload, front/rear camera switching, capture timer, flash overlay, filters, frames, captions, stickers, adjustments, photo strips, local favorites gallery, and PNG/JPG export.
+- **Photobooth:** camera capture and upload, front/rear camera switching, capture timer, flash overlay, filters, frames, captions, stickers, adjustments, photo strips, local favorites gallery, and PNG/JPG export. Text Lens is integrated into the studio for browser-local OCR, document classification, contextual field extraction and copyable results.
 - **Pixel Restore:** local image enhancement, brush-based authorised mark repair, draggable before/after comparison, and PNG/JPG export.
 - **Storage:** private Supabase email-link sign-in, per-user image/video uploads, signed viewing links, filename search, media-type filters, sorting, refresh, and delete. Requires the user's own Supabase project configuration and SQL setup.
 - **TEA:** browser-local moodboards with image references, editable field notes, creative brief prompts, sampled five-colour palettes, IndexedDB persistence, and PNG board export.
